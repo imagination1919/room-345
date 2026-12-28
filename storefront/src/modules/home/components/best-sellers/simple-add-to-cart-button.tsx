@@ -6,13 +6,12 @@ import { Button, toast } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"
 import { addToCart } from "@lib/data/cart"
 import { trackEvent } from "@lib/tracking"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 /**
- * A simplified "quick add" for the homepage grid: adds the product's first
- * variant directly, with no size/color picker. This is a deliberate
- * shortcut for a homepage teaser card, not a substitute for the PDP's full
- * variant-select flow — a shopper who wants a specific size/color still
- * needs to go to the product page.
+ * Quick add for the homepage grid. A product with one variant is added
+ * directly; one with choices links to its page, so we never pick a size or
+ * color for the shopper.
  */
 export default function SimpleAddToCartButton({
   product,
@@ -49,6 +48,24 @@ export default function SimpleAddToCartButton({
     } finally {
       setIsAdding(false)
     }
+  }
+
+  if ((product.variants?.length ?? 0) > 1) {
+    return (
+      <Button
+        asChild
+        variant="primary"
+        size="small"
+        className="!rounded-full w-full"
+      >
+        <LocalizedClientLink
+          href={`/products/${product.handle}`}
+          data-testid="choose-options-button"
+        >
+          Choose options
+        </LocalizedClientLink>
+      </Button>
+    )
   }
 
   return (
