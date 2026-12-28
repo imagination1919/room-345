@@ -101,7 +101,13 @@ const addWishlistItemStep = createStep(
       })
     }
 
-    await link.create(linkData)
+    try {
+      await link.create(linkData)
+    } catch (error) {
+      // A failing step is not compensated, so don't leave an unlinked item.
+      await wishlistModuleService.deleteWishlistItems(item.id)
+      throw error
+    }
 
     return new StepResponse(item, item.id)
   },
