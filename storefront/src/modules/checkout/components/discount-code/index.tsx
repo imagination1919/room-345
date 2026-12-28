@@ -45,7 +45,8 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     codes.push(code.toString())
 
     try {
-      await applyPromotions(codes)
+      const refused = await applyPromotions(codes)
+      setErrorMessage(refused ?? "")
     } catch (e: any) {
       setErrorMessage(e.message)
     }

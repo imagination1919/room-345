@@ -1,10 +1,11 @@
 "use client"
 
 import { isManual, isStripeLike } from "@lib/constants"
-import { placeOrder } from "@lib/data/cart"
+import { placeOrder, removeClaimedWelcomeCode } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@medusajs/ui"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
+import { usePathname, useRouter } from "next/navigation"
 import React, { useState } from "react"
 import ErrorMessage from "../error-message"
 
@@ -66,6 +67,8 @@ const StripePaymentButton = ({
       })
   }
 
+  const router = useRouter()
+  const pathname = usePathname()
   const stripe = useStripe()
   const elements = useElements()
   const card = elements?.getElement("card")
@@ -80,6 +83,19 @@ const StripePaymentButton = ({
     setSubmitting(true)
 
     if (!stripe || !elements || !card || !cart) {
+      setSubmitting(false)
+      return
+    }
+
+    // Must run before the card is charged: the discount changes the amount
+    try {
+      if (await removeClaimedWelcomeCode()) {
+        setSubmitting(false)
+        router.push(`${pathname}?step=payment&welcome_code=claimed`)
+        return
+      }
+    } catch {
+      setErrorMessage("We couldn't check your order. Please try again.")
       setSubmitting(false)
       return
     }
