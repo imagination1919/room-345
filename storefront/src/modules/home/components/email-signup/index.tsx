@@ -4,6 +4,7 @@ import { useState } from "react"
 import type { FormEvent } from "react"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { hidePromo } from "@modules/common/components/promo-popup/storage"
 import { subscribeToNewsletter } from "@lib/data/newsletter"
 
 const EmailSignup = () => {
@@ -17,6 +18,7 @@ const EmailSignup = () => {
     setStatus("sending")
     try {
       await subscribeToNewsletter(email.trim())
+      hidePromo()
       setStatus("done")
     } catch {
       setStatus("error")
