@@ -2,6 +2,7 @@ import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
 import { Figtree, Fredoka, Caveat } from "next/font/google"
 import "styles/globals.css"
+import Tracking from "@modules/common/components/tracking"
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -41,6 +42,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     >
       <body className="font-sans antialiased bg-ui-bg-base text-ui-fg-base">
         <main className="relative">{props.children}</main>
+        <Tracking />
       </body>
     </html>
   )

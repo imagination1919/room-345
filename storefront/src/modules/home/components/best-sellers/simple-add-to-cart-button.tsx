@@ -5,6 +5,7 @@ import { useState } from "react"
 import { Button, toast } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"
 import { addToCart } from "@lib/data/cart"
+import { trackEvent } from "@lib/tracking"
 
 /**
  * A simplified "quick add" for the homepage grid: adds the product's first
@@ -36,6 +37,11 @@ export default function SimpleAddToCartButton({
         variantId: defaultVariant.id,
         quantity: 1,
         countryCode,
+      })
+      trackEvent("AddToCart", {
+        productIds: [product.id],
+        value: defaultVariant.calculated_price?.calculated_amount ?? undefined,
+        currency: defaultVariant.calculated_price?.currency_code ?? undefined,
       })
       toast.success(`${product.title} added to cart`)
     } catch (error: any) {

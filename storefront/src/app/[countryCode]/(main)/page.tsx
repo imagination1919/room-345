@@ -5,6 +5,7 @@ import CategoryGrid from "@modules/home/components/category-grid"
 import BestSellers from "@modules/home/components/best-sellers"
 import PromoBanner from "@modules/home/components/promo-banner"
 import TrustBadges from "@modules/home/components/trust-badges"
+import EmailSignup from "@modules/home/components/email-signup"
 import { getRegion } from "@lib/data/regions"
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default async function Home(props: {
       <CategoryGrid />
       <BestSellers region={region} />
       <PromoBanner />
+      <EmailSignup />
       <TrustBadges />
     </>
   )

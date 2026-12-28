@@ -30,6 +30,9 @@ module.exports = defineConfig({
     {
       resolve: "./src/modules/contact",
     },
+    {
+      resolve: "./src/modules/newsletter",
+    },
     // projectConfig.redisUrl only backs the session store — event bus and
     // locking need their own Redis-backed providers, same pattern Medusa
     // Cloud registers automatically, wired in explicitly here since this

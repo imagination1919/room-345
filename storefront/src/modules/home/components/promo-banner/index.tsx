@@ -57,7 +57,7 @@ export default function PromoBanner() {
           </p>
           <div className="pt-2">
             <LocalizedClientLink
-              href="/categories/travel-carriers"
+              href="/categories/dog-harnesses"
               className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 txt-compact-large-plus text-paper transition-[filter] hover:brightness-110"
             >
               Shop Outdoor Essentials
