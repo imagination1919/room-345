@@ -16,6 +16,7 @@ import {
 } from "./cookies"
 import { getRegion } from "./regions"
 import { getLocale } from "@lib/data/locale-actions"
+import { WELCOME_CODE_CLAIMED_MESSAGE } from "@lib/util/welcome-code"
 
 /**
  * Retrieves a cart by its ID. If no ID is provided, it will use the cart ID from the cookies.
@@ -261,7 +262,35 @@ export async function initiatePaymentSession(
     .catch(medusaError)
 }
 
-export async function applyPromotions(codes: string[]) {
+// Takes the welcome code off the cart if this email address used it recently
+export async function removeClaimedWelcomeCode(): Promise<boolean> {
+  const cartId = await getCartId()
+
+  if (!cartId) {
+    return false
+  }
+
+  const headers = {
+    ...(await getAuthHeaders()),
+  }
+
+  const { claimed } = await sdk.client
+    .fetch<{ claimed: boolean }>(`/store/carts/${cartId}/welcome-offer-check`, {
+      method: "POST",
+      headers,
+    })
+    .catch(medusaError)
+
+  if (claimed) {
+    revalidateTag(await getCacheTag("carts"))
+    revalidateTag(await getCacheTag("fulfillment"))
+  }
+
+  return claimed
+}
+
+// Returns a message for the shopper when a code was refused
+export async function applyPromotions(codes: string[]): Promise<string | null> {
   const cartId = await getCartId()
 
   if (!cartId) {
@@ -280,6 +309,10 @@ export async function applyPromotions(codes: string[]) {
 
       const fulfillmentCacheTag = await getCacheTag("fulfillment")
       revalidateTag(fulfillmentCacheTag)
+
+      return (await removeClaimedWelcomeCode())
+        ? WELCOME_CODE_CLAIMED_MESSAGE
+        : null
     })
     .catch(medusaError)
 }
@@ -333,7 +366,7 @@ export async function submitPromotionForm(
 ) {
   const code = formData.get("code") as string
   try {
-    await applyPromotions([code])
+    return await applyPromotions([code])
   } catch (e: any) {
     return e.message
   }
@@ -341,6 +374,8 @@ export async function submitPromotionForm(
 
 // TODO: Pass a POJO instead of a form entity here
 export async function setAddresses(currentState: unknown, formData: FormData) {
+  let codeClaimed = false
+
   try {
     if (!formData) {
       throw new Error("No form data found when setting addresses")
@@ -383,12 +418,15 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         phone: formData.get("billing_address.phone"),
       }
     await updateCart(data)
+    codeClaimed = await removeClaimedWelcomeCode()
   } catch (e: any) {
     return e.message
   }
 
   redirect(
-    `/${formData.get("shipping_address.country_code")}/checkout?step=delivery`
+    `/${formData.get("shipping_address.country_code")}/checkout?step=delivery${
+      codeClaimed ? "&welcome_code=claimed" : ""
+    }`
   )
 }
 

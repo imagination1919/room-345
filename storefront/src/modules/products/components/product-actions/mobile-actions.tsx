@@ -10,6 +10,7 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import OptionSelect from "./option-select"
 import { HttpTypes } from "@medusajs/types"
 import { isSimpleProduct } from "@lib/util/product"
+import { getSelectLabel } from "./select-label"
 
 type MobileActionsProps = {
   product: HttpTypes.StoreProduct
@@ -124,7 +125,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 data-testid="mobile-cart-button"
               >
                 {!variant
-                  ? "Select variant"
+                  ? getSelectLabel(product, options) ?? "Out of stock"
                   : !inStock
                   ? "Out of stock"
                   : "Add to cart"}
