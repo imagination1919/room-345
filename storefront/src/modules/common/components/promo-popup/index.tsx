@@ -91,7 +91,7 @@ const PromoPopup = () => {
     return (
       <div
         role="dialog"
-        aria-label={`${offer.percent}% off your first order`}
+        aria-label={`${offer.percent}% off your next order`}
         className="fixed inset-x-3 bottom-3 z-[75] rounded-2xl border border-gold bg-cream px-5 py-4 text-ink shadow-lg"
         data-testid="promo-popup-card"
       >
@@ -115,7 +115,7 @@ const PromoPopup = () => {
             <p className="text-6xl font-medium leading-tight">
               {offer.percent}%
             </p>
-            <p className="text-large-regular">off your first order</p>
+            <p className="text-large-regular">off your next order</p>
           </div>
           <div className="w-3/5 px-8 py-10">
             <PromoForm offer={offer} onDone={close} />

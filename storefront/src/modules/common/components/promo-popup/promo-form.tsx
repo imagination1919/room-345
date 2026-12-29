@@ -85,7 +85,7 @@ const PromoForm = ({ offer, onDone, compact }: PromoFormProps) => {
       </Title>
       <p className="text-base-regular">
         {compact
-          ? "Join the pack for your first-order code."
+          ? "Join the pack for a code for your next order."
           : "Sign up and we'll show your code right away."}
       </p>
       <form onSubmit={handleSubmit} className="flex flex-col gap-2">
