@@ -4,7 +4,7 @@ import { Button, Heading, Text } from "@medusajs/ui"
 import { confirmAge, declineAge } from "@lib/data/age-verification"
 
 export const metadata: Metadata = {
-  title: "Age Verification | Room 345",
+  title: "Age Verification",
   robots: { index: false, follow: false },
 }
 
