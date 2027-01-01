@@ -11,6 +11,7 @@ import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
+import { getSelectLabel } from "./select-label"
 import { useRouter } from "next/navigation"
 import AddToWishlistButton from "@modules/wishlist/components/add-to-wishlist-button"
 
@@ -117,6 +118,8 @@ export default function ProductActions({
     return false
   }, [selectedVariant])
 
+  const selectLabel = selectedVariant ? null : getSelectLabel(product, options)
+
   const actionsRef = useRef<HTMLDivElement>(null)
 
   const inView = useIntersection(actionsRef, "0px")
@@ -178,8 +181,8 @@ export default function ProductActions({
             isLoading={isAdding}
             data-testid="add-product-button"
           >
-            {!selectedVariant && !options
-              ? "Select variant"
+            {selectLabel
+              ? selectLabel
               : !inStock || !isValidVariant
               ? "Out of stock"
               : "Add to cart"}

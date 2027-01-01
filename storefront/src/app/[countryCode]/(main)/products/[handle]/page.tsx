@@ -92,7 +92,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${product.title} | Room 345`,
+    title: product.title,
     description: `${product.title}`,
     openGraph: {
       title: `${product.title} | Room 345`,
